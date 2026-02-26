@@ -18,13 +18,15 @@ const TopBar = ({ toggleSidebar }) => {
             <div className="flex items-center justify-between px-4 sm:px-6 h-16">
                 {/* Left Side: Mobile Menu & Title */}
                 <div className="flex items-center gap-4">
-                    <button
-                        onClick={toggleSidebar}
-                        className="p-2 md:hidden text-secondary hover:text-primary transition-colors"
-                        aria-label="Toggle Sidebar"
-                    >
-                        <Menu size={24} />
-                    </button>
+                    {toggleSidebar && (
+                        <button
+                            onClick={toggleSidebar}
+                            className="p-2 md:hidden text-secondary hover:text-primary transition-colors"
+                            aria-label="Toggle Sidebar"
+                        >
+                            <Menu size={24} />
+                        </button>
+                    )}
 
                     <div className="flex items-center gap-2">
                         <span className="text-xl">📖</span>

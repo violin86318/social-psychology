@@ -97,6 +97,15 @@ const ExperimentCard = ({ exp }) => {
 };
 
 const ExperimentView = () => {
+    const [selectedChapter, setSelectedChapter] = useState('all');
+
+    // Get unique chapters for filter dropdown
+    const chapters = ['all', ...new Set(experimentData.map(exp => exp.chapter))];
+
+    const filteredData = selectedChapter === 'all'
+        ? experimentData
+        : experimentData.filter(exp => exp.chapter === selectedChapter);
+
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -115,16 +124,37 @@ const ExperimentView = () => {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2 bg-paper border border-border rounded-full px-4 py-2 text-sm text-secondary hover:bg-card cursor-pointer transition-colors shadow-sm">
-                        <Filter size={16} />
-                        <span>筛选标签 (示例功能)</span>
+                    <div className="relative">
+                        <div className="flex items-center gap-2 bg-paper border border-border rounded-full px-4 py-2 text-sm text-secondary hover:bg-card transition-colors shadow-sm focus-within:border-accent-green">
+                            <Filter size={16} />
+                            <select
+                                value={selectedChapter}
+                                onChange={e => setSelectedChapter(e.target.value)}
+                                className="appearance-none bg-transparent outline-none text-primary cursor-pointer pr-4 font-sans font-bold"
+                            >
+                                <option value="all">全书实验</option>
+                                {chapters.filter(c => c !== 'all').sort((a, b) => {
+                                    const numA = parseInt(a.replace(/[^\d]/g, ''), 10) || 0;
+                                    const numB = parseInt(b.replace(/[^\d]/g, ''), 10) || 0;
+                                    return numA - numB;
+                                }).map(chap => (
+                                    <option key={chap} value={chap}>{chap}</option>
+                                ))}
+                            </select>
+                        </div>
                     </div>
                 </header>
 
                 <div className="space-y-6">
-                    {experimentData.map((exp) => (
-                        <ExperimentCard key={exp.id} exp={exp} />
-                    ))}
+                    {filteredData.length > 0 ? (
+                        filteredData.map((exp) => (
+                            <ExperimentCard key={exp.id} exp={exp} />
+                        ))
+                    ) : (
+                        <div className="text-center py-20 text-secondary">
+                            该章节下暂无重点收录的实验。
+                        </div>
+                    )}
                 </div>
             </div>
         </motion.div>

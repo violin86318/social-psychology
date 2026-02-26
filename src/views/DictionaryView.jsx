@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Book, Sparkles } from 'lucide-react';
 import { useAppContext } from '../AppContext';
@@ -6,13 +6,19 @@ import { dictionaryData } from '../data/mockDB';
 
 const DictionaryView = () => {
     const { searchQuery, setSearchQuery } = useAppContext();
+    const [selectedChapter, setSelectedChapter] = useState('all');
 
-    // Filter based on search query
-    const filteredData = dictionaryData.filter(item =>
-        item.term.includes(searchQuery) ||
-        item.def.includes(searchQuery) ||
-        item.termEn.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    // Get unique chapters for filter dropdown
+    const chapters = ['all', ...new Set(dictionaryData.map(item => item.chapter))];
+
+    // Filter based on search query and selected chapter
+    const filteredData = dictionaryData.filter(item => {
+        const matchesSearch = item.term.includes(searchQuery) ||
+            item.def.includes(searchQuery) ||
+            item.termEn.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesChapter = selectedChapter === 'all' || item.chapter === selectedChapter;
+        return matchesSearch && matchesChapter;
+    });
 
     return (
         <motion.div
@@ -28,15 +34,38 @@ const DictionaryView = () => {
                     </h1>
                     <p className="text-secondary font-serif">收录全书核心概念，用大白话为你重新解释。</p>
 
-                    <div className="relative max-w-xl mx-auto mt-6">
-                        <input
-                            type="text"
-                            placeholder="搜索你想查的概念..."
-                            value={searchQuery}
-                            onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full bg-paper border-2 border-border focus:border-accent-purple rounded-full py-3 px-12 text-primary outline-none transition-colors shadow-sm"
-                        />
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-secondary" />
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mt-6">
+                        <div className="relative w-full sm:w-2/3">
+                            <input
+                                type="text"
+                                placeholder="搜索你想查的概念..."
+                                value={searchQuery}
+                                onChange={e => setSearchQuery(e.target.value)}
+                                className="w-full bg-paper border border-border focus:border-accent-purple rounded-full py-3 px-10 text-primary outline-none transition-colors shadow-sm"
+                            />
+                            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-secondary" />
+                        </div>
+
+                        <div className="relative w-full sm:w-1/3">
+                            <select
+                                value={selectedChapter}
+                                onChange={e => setSelectedChapter(e.target.value)}
+                                className="w-full appearance-none bg-paper border border-border focus:border-accent-purple rounded-full py-3 px-4 pr-10 text-primary outline-none transition-colors shadow-sm cursor-pointer font-sans"
+                            >
+                                <option value="all">所有章节</option>
+                                {chapters.filter(c => c !== 'all').sort((a, b) => {
+                                    // Extract numbers for sorting (e.g. "第3章" -> 3)
+                                    const numA = parseInt(a.replace(/[^\d]/g, ''), 10) || 0;
+                                    const numB = parseInt(b.replace(/[^\d]/g, ''), 10) || 0;
+                                    return numA - numB;
+                                }).map(chap => (
+                                    <option key={chap} value={chap}>{chap}</option>
+                                ))}
+                            </select>
+                            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
                     </div>
                 </header>
 
