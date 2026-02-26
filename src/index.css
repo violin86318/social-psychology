@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: var(--paper-bg);
+  --color-card: var(--card-bg);
+  --color-muted: var(--muted-bg);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+
+  --color-accent-blue: #2563eb;
+  --color-accent-blue-dark: #60a5fa;
+
+  --color-accent-green: #059669;
+  --color-accent-green-dark: #34d399;
+
+  --color-accent-orange: #ea580c;
+  --color-accent-orange-dark: #fb923c;
+
+  --color-accent-purple: #7c3aed;
+  --color-accent-purple-dark: #a78bfa;
+
+  --color-accent-red: #dc2626;
+  --color-accent-red-dark: #f87171;
+
+  --color-accent-yellow: #fbbf24;
+  --color-accent-yellow-dark: #fbbf24;
+
+  --font-sans: "Nunito", "思源黑体", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Charter", "Merriweather", "霞鹜文楷", "思源宋体", ui-serif, Georgia, serif;
+}
+
+/* Base Light Mode Variables */
+:root {
+  --paper-bg: #faf8f5;
+  --card-bg: #fffef9;
+  --muted-bg: #f5f0e8;
+  --text-primary: #2a2a2a;
+  --text-secondary: #555555;
+  --border-color: #e6e0d4;
+}
+
+/* Dark Mode Variables using class="dark" on <html> */
+html.dark {
+  --paper-bg: #1a2332;
+  --card-bg: #222f42;
+  --muted-bg: #111827;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+}
+
+body {
+  @apply bg-paper text-primary font-serif antialiased transition-colors duration-300;
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-sans font-bold text-primary;
+}
+
+/* Scrollbar hiding utilities for clean look */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
