@@ -5,6 +5,7 @@ const AppContext = createContext();
 export const AppProvider = ({ children }) => {
     const [currentTab, setCurrentTab] = useState('home'); // home, guide, reading, dictionary, experiments, characters, mindmap, scenarios, tools
     const [currentChapterId, setCurrentChapterId] = useState('chap-1');
+    const [filterChapterId, setFilterChapterId] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [isDarkMode, setIsDarkMode] = useState(() => {
         if (typeof window !== 'undefined') {
@@ -38,6 +39,7 @@ export const AppProvider = ({ children }) => {
     const store = {
         currentTab, setCurrentTab,
         currentChapterId, setCurrentChapterId,
+        filterChapterId, setFilterChapterId,
         searchQuery, setSearchQuery,
         isDarkMode, toggleDarkMode,
         navigateToChapter

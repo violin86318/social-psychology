@@ -52,14 +52,12 @@ const AppContent = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
-  const showSidebar = currentTab === 'reading';
-
   return (
     <div className="min-h-screen flex flex-col w-full relative">
-      <TopBar toggleSidebar={showSidebar ? toggleSidebar : undefined} />
+      <TopBar toggleSidebar={toggleSidebar} />
       <TabNav />
-      <div className={`flex flex-1 w-full mx-auto ${showSidebar ? 'max-w-screen-2xl' : 'max-w-5xl'}`}>
-        {showSidebar && <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />}
+      <div className="flex flex-1 w-full mx-auto max-w-screen-2xl">
+        <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
         <MainContent />
       </div>
     </div>

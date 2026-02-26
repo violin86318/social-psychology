@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FlaskConical, Filter, ChevronDown, ChevronUp, Star } from 'lucide-react';
+import { FlaskConical, ChevronDown, ChevronUp, Star } from 'lucide-react';
 import { experimentData } from '../data/mockDB';
+import { chapterDataMap } from '../data/allChapters';
+import { useAppContext } from '../AppContext';
 import clsx from 'clsx';
 
 const ExperimentCard = ({ exp }) => {
@@ -97,14 +99,16 @@ const ExperimentCard = ({ exp }) => {
 };
 
 const ExperimentView = () => {
-    const [selectedChapter, setSelectedChapter] = useState('all');
+    const { filterChapterId } = useAppContext();
 
-    // Get unique chapters for filter dropdown
-    const chapters = ['all', ...new Set(experimentData.map(exp => exp.chapter))];
+    // Reconcile id to string match used in mockDB (e.g. "chap-3" -> "第3章")
+    const filterChapterStr = filterChapterId === 'all'
+        ? 'all'
+        : chapterDataMap[filterChapterId]?.title.split(' ')[0] || 'all';
 
-    const filteredData = selectedChapter === 'all'
+    const filteredData = filterChapterStr === 'all'
         ? experimentData
-        : experimentData.filter(exp => exp.chapter === selectedChapter);
+        : experimentData.filter(exp => exp.chapter === filterChapterStr);
 
     return (
         <motion.div
@@ -122,26 +126,6 @@ const ExperimentView = () => {
                         <p className="text-secondary font-serif">
                             每一个实验背后，都藏着一个让人细思极恐的人性真相。
                         </p>
-                    </div>
-
-                    <div className="relative">
-                        <div className="flex items-center gap-2 bg-paper border border-border rounded-full px-4 py-2 text-sm text-secondary hover:bg-card transition-colors shadow-sm focus-within:border-accent-green">
-                            <Filter size={16} />
-                            <select
-                                value={selectedChapter}
-                                onChange={e => setSelectedChapter(e.target.value)}
-                                className="appearance-none bg-transparent outline-none text-primary cursor-pointer pr-4 font-sans font-bold"
-                            >
-                                <option value="all">全书实验</option>
-                                {chapters.filter(c => c !== 'all').sort((a, b) => {
-                                    const numA = parseInt(a.replace(/[^\d]/g, ''), 10) || 0;
-                                    const numB = parseInt(b.replace(/[^\d]/g, ''), 10) || 0;
-                                    return numA - numB;
-                                }).map(chap => (
-                                    <option key={chap} value={chap}>{chap}</option>
-                                ))}
-                            </select>
-                        </div>
                     </div>
                 </header>
 
